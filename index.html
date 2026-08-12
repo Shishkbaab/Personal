@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Teodoro Cupertino | Personal Website</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #172033;
+      --card: rgba(255,255,255,0.07);
+      --text: #e5e7eb;
+      --muted: #aeb8c7;
+      --accent: #60a5fa;
+      --accent-2: #93c5fd;
+      --border: rgba(255,255,255,0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: bold;
+      color: white;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    header {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+      max-width: 1100px;
+      width: 100%;
+      margin: auto;
+      padding: 90px 24px;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 1.02;
+      max-width: 900px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.18rem;
+      color: var(--muted);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      color: #dbeafe;
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 70px 24px 100px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: white;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      padding: 22px 24px;
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.045);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 4px;
+    }
+
+    .timeline-item .subtitle {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(96,165,250,0.10);
+      border: 1px solid rgba(96,165,250,0.25);
+      color: #dbeafe;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .interest {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--border);
+    }
+
+    .interest strong {
+      display: block;
+      margin-bottom: 5px;
+      color: white;
+    }
+
+    .goal-box {
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(255,255,255,0.04));
+      border: 1px solid rgba(96,165,250,0.25);
+      border-radius: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #7f8a9c;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .nav-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .grid,
+      .interests-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        min-height: auto;
+      }
+
+      .hero {
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-wrap">
+      <div class="brand">Rafael Cupertino</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#interests">Interests</a>
+        <a href="#goals">Goals</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <div class="eyebrow">Business • Management • Analytics</div>
+      <h1>Rafael Teodoro Cupertino</h1>
+      <p>
+        I am a business and operations professional with a background in Economics,
+        Computer Science, leadership, and restaurant management. I enjoy combining
+        analytical thinking with practical problem-solving, whether I am working with
+        people, numbers, systems, or daily operations. I am currently developing my
+        management career while continuing my education through a Master's degree in Business.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag">Economics</span>
+        <span class="tag">Business Management</span>
+        <span class="tag">Data & Statistics</span>
+        <span class="tag">Operations</span>
+        <span class="tag">Leadership</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>A combination of business, analytical thinking, leadership, and curiosity.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>My Background</h3>
+          <p>
+            My academic background began in Computer Science, where I studied programming,
+            algorithms, databases, and problem-solving for two years. I later moved into
+            Economics, which strengthened my interest in statistics, markets, financial
+            analysis, and business strategy.
+          </p>
+          <p>
+            Professionally, I have developed strong experience in restaurant operations and
+            team management. I progressed from Kitchen Manager to Assistant General Manager,
+            expanding my responsibilities beyond kitchen operations into broader business,
+            staff, and operational management.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What I Value</h3>
+          <p>
+            I value continuous improvement, responsibility, organization, and learning.
+            I enjoy understanding how a business works as a complete system and finding ways
+            to improve efficiency, communication, costs, team performance, and the customer
+            experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-title">
+        <h2>Education</h2>
+        <p>My studies connect technology, economics, analytics, and management.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Master's in Business</h3>
+          <div class="subtitle">Current</div>
+          <p>
+            Continuing graduate-level studies focused on business, management, communication,
+            decision-making, leadership, and modern business technology.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Bachelor's Degree in Economics</h3>
+          <div class="subtitle">Federal University of Uberlandia</div>
+          <p>
+            Studied macroeconomics, microeconomics, econometrics, statistics, financial
+            analysis, market analysis, and business strategy. Developed a strong foundation
+            in analytical and data-driven decision-making.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Computer Science Studies</h3>
+          <div class="subtitle">Two years completed</div>
+          <p>
+            Built a foundation in programming, algorithms, database management, automation,
+            and data structures. This technical background continues to influence the way I
+            approach business problems and analytical work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-title">
+        <h2>Professional Experience</h2>
+        <p>Leadership experience built through hands-on operations and increasing responsibility.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Assistant General Manager</h3>
+          <div class="subtitle">Restaurant Operations</div>
+          <p>
+            Support the overall management of restaurant operations, including team leadership,
+            scheduling, organization, cost awareness, service execution, operational planning,
+            and coordination between different areas of the business.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Kitchen Manager</h3>
+          <div class="subtitle">Restaurant Operations</div>
+          <p>
+            Managed kitchen operations, preparation planning, inventory, purchasing, food cost,
+            staffing, training, scheduling, quality standards, organization, and execution during
+            busy service periods.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Sports Coordinator – Tennis</h3>
+          <div class="subtitle">Atletica Monetaria</div>
+          <p>
+            Managed team training schedules alongside the coach, recruited and integrated new
+            athletes, and handled financial transactions and budgeting related to training sessions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <p>Technical, analytical, and management abilities developed through study and experience.</p>
+      </div>
+
+      <div class="skills">
+        <span class="skill">Team Leadership</span>
+        <span class="skill">Operations Management</span>
+        <span class="skill">Strategic Planning</span>
+        <span class="skill">Financial Management</span>
+        <span class="skill">Inventory & Purchasing</span>
+        <span class="skill">Scheduling</span>
+        <span class="skill">Training & Staff Development</span>
+        <span class="skill">Data Analysis</span>
+        <span class="skill">Statistics</span>
+        <span class="skill">Business Analytics</span>
+        <span class="skill">Excel</span>
+        <span class="skill">Tableau</span>
+        <span class="skill">Python</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Database Management</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Communication</span>
+        <span class="skill">Process Improvement</span>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-title">
+        <h2>Personal Interests</h2>
+        <p>Outside of work and school, these are some of the subjects I enjoy most.</p>
+      </div>
+
+      <div class="interests-grid">
+        <div class="interest">
+          <strong>🎵 Music</strong>
+          Exploring different music and enjoying it as part of everyday life.
+        </div>
+        <div class="interest">
+          <strong>🎮 Games</strong>
+          Gaming, strategy, competition, and interactive entertainment.
+        </div>
+        <div class="interest">
+          <strong>📈 Economics</strong>
+          Markets, decision-making, incentives, and understanding how economies work.
+        </div>
+        <div class="interest">
+          <strong>📊 Statistics</strong>
+          Data, probability, patterns, and using numbers to understand real-world situations.
+        </div>
+        <div class="interest">
+          <strong>🍽️ Food</strong>
+          Cooking, restaurant operations, recipes, techniques, and learning about food.
+        </div>
+        <div class="interest">
+          <strong>🏎️ Cars</strong>
+          Performance cars, automotive technology, maintenance, and driving.
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="section-title">
+        <h2>Professional Goals</h2>
+        <p>Where I want to continue growing.</p>
+      </div>
+
+      <div class="goal-box">
+        <p>
+          My goal is to continue developing as a business leader by combining practical
+          management experience with my background in Economics, technology, and analytics.
+          I want to take on greater responsibility, improve my understanding of how successful
+          organizations operate, and continue building skills in leadership, financial
+          decision-making, strategy, and data analysis.
+        </p>
+        <p>
+          In the long term, I want to be in a position where I can help guide business decisions,
+          develop strong teams, improve operations, and use both experience and data to create
+          measurable results.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Rafael Teodoro Cupertino • Personal Website
+  </footer>
+
+</body>
+</html>
